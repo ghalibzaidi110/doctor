@@ -1,27 +1,70 @@
+/* src/app/globals.css */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+html {
+  scroll-behavior: smooth;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+::selection {
+  background: #4FC4CF;
+  color: #0A1628;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A1628;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4FC4CF;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3fb3be;
+}
+
+@layer components {
+  .section-padding {
+    @apply py-16 md:py-24 px-5 lg:px-16;
+  }
+
+  .container-max {
+    @apply max-w-7xl mx-auto;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+/* Focus styles */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #4FC4CF;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #4FC4CF;
+  box-shadow: 0 0 0 3px rgba(79, 196, 207, 0.15);
+}
+
+/* Swiper custom styles */
+.swiper-pagination-bullet {
+  background: #4FC4CF !important;
+  opacity: 0.4 !important;
+  width: 8px !important;
+  height: 8px !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: #4FC4CF !important;
+  opacity: 1 !important;
+  transform: scale(1.25);
 }
